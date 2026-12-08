@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree two is included and degrees zero and one are outside the stated reading.",
+      "clause": "domain-and-order",
+      "conclusion": "The two inequalities use the same algebra, involution and order.",
+      "definitions": "CStarAlgebra supplies the unital complex algebra structure. StarOrderedRing on the partial order interprets the C*-order.",
+      "dependencies": "CStarAlgebra, PartialOrder, StarOrderedRing and Fin.",
+      "hypotheses": "The degree is at least two with tuple lengths d and d−1.",
+      "nonvacuity": "The unital algebra M₂(ℂ) has the required order and lies in Type.",
+      "quantifiers": "The target quantifies universally over A, d and both ordered tuples.",
+      "scope_and_credit": "The explicitly stated unital Type scope is sufficient for the cubic refutation of Krishna's universal claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d=2 both ordered products have one factor.",
+      "clause": "factorization",
+      "conclusion": "This equality is the common premise of both inequalities.",
+      "definitions": "List.ofFn enumerates the factors by increasing index and eraseIdx removes exactly the selected factor.",
+      "dependencies": "§2 definition on p. 2; Fin, list products and natural scalar multiplication.",
+      "hypotheses": "The right factor list is in its given order and has d−1 terms. The coefficient d is natural scalar multiplication.",
+      "nonvacuity": "The independent fixed build verified CStarSchoenberg.factorization for an arbitrary complex 2 × 2 matrix z.",
+      "quantifiers": "The equality is required for every z ∈ A for the fixed tuples.",
+      "scope_and_credit": "This is the whole-algebra factorization from Krishna, Conjecture 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All coefficients have nonzero denominator throughout the scope.",
+      "clause": "common-expressions",
+      "conclusion": "The expressions are used in the same order, including T followed by its star in the first clause and the reverse order in the second.",
+      "definitions": "S is the sum of the a_j. T uses the square of S with coefficient 1/d². X_j is a_j+(1/d)S.",
+      "dependencies": "Complex scalar multiplication, powers and star; the two displays on pp. 3–4.",
+      "hypotheses": "Only the common degree, algebra and tuple assumptions are used.",
+      "nonvacuity": "The common expressions are defined for every admissible tuple, including when S=0.",
+      "quantifiers": "Every a-indexed sum in these expressions covers the entire tuple.",
+      "scope_and_credit": "These abbreviations retain Krishna's printed formulas for Conjecture 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The (d−6)/d sum uses the documented n=d reading. There are d−1 terms on the left.",
+      "clause": "first-inequality",
+      "conclusion": "The left side is bounded above by the exact five terms from p. 3, with coefficients (d−6)/d, 1/d², 1/d², 2/d and −4/d³.",
+      "definitions": "Squares use the a_j a_j* and b_k b_k* products. The remaining factors retain the orders TT*, a_j X_j X_j* a_j* and a_j S S* a_j*.",
+      "dependencies": "The first conjunct of the frozen proposition and the pinned CStarKushelTyaglov.result.",
+      "hypotheses": "Only the common domain and factorization hypotheses apply.",
+      "nonvacuity": "The admissible cubic has right-hand side minus left-hand side (−67/27)E₁₁.",
+      "quantifiers": "The first inequality ranges over every tuple satisfying the common premise.",
+      "scope_and_credit": "Krishna's first displayed inequality is retained. The TrureTuring counterexample supplies the formal refutation of the conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The 2/d sum uses the documented n=d reading. There are d−1 terms on the left.",
+      "clause": "second-inequality",
+      "conclusion": "The left side is bounded above by the exact five terms from p. 4, with coefficients (d−6)/d, 1/d², 1/d², 2/d and −4/d³.",
+      "definitions": "Squares use the a_j* a_j and b_k* b_k products. The remaining factors retain the orders T*T, a_j* X_j* X_j a_j and a_j* S* S a_j.",
+      "dependencies": "The second conjunct of the frozen proposition and Krishna's p. 4 display.",
+      "hypotheses": "Only the common domain and factorization hypotheses apply.",
+      "nonvacuity": "The same factorization witness establishes that the common premise is satisfiable.",
+      "quantifiers": "The second inequality ranges over the same tuples and is required together with the first.",
+      "scope_and_credit": "Krishna explicitly joins the two inequalities. The Lean target preserves his full conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c71b341adfe36b12c07e8d6dd6f162a2436b8d42bd51f581f09a3a072c1318d3",
+  "repository": "lean4human/L4H-20261208-101717-2488-CStarKushelTyaglov",
+  "reviewer_operation": "site-review-atvtbM1S6L9AIkb6_POKq51ocZp-f8LKHaeycTCLfK4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed version has two displayed conclusions for Conjecture 2.4. The review matched the domain, degree and tuple lengths, the immediately preceding ordered derivative definition, the all-elements factorization, the common terms and the exact coefficients and product orders of both inequalities. The two occurrences of the ambiguous bound n are explicitly read as d in the bilingual manuscript. The paper poses this operator-algebra statement under Krishna's name and cites Kushel and Tyaglov for the scalar antecedent. Conjectures 2.1 and 2.3 in the same paper have distinct conclusions or hypotheses, with separate topic IDs. At the fixed topic revision the formal Target.lean is byte-identical to the publication request. Independent Lean compilation proved definitional equality with the pinned upstream proposition and verified the supplied negation.",
+  "source_digest": "67d46ec0d8b31fe146fabe388e8048b1c2e48f7979b13e2a573656a775812a58",
+  "target_id": "proposition"
+}

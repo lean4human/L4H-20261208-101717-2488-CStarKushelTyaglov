@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a unital C*-algebra over $\\mathbb C$ with its C*-order (formalized on a Lean type $\\mathrm{Type}$ with a partial order and a compatible star order, \\(\\texttt{StarOrderedRing}\\)). Let $d\\ge 2$ be an integer and take $a_1,\\ldots,a_d,b_1,\\ldots,b_{d-1}\\in A$. Write $P(z)=(z-a_1)\\cdots(z-a_d)$. The ordered derivative is the sum of the products obtained by omitting one factor. Assume the following factorization on all of $A$.",
+      "id": "domain-and-order",
+      "lean_fragment": "∀ (A : Type) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (d : ℕ),\n    2 ≤ d → ∀ (a : Fin d → A) (b : Fin (d - 1) → A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P'(z)=\\sum_{j=1}^{d}\\prod_{\\substack{1\\le i\\le d\\\\i\\ne j}}(z-a_i)\n=d\\,(z-b_1)\\cdots(z-b_{d-1})\n\\qquad\\text{for every }z\\in A.\n$$\n\nEach product is taken in the displayed order, with increasing $i$ in the product under the sum.",
+      "id": "factorization",
+      "lean_fragment": "(∀ z : A, KushelTyaglov.orderedDeriv a z = d • (List.ofFn fun k => z - b k).prod) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S=\\sum_{j=1}^{d}a_j,\\qquad\nT=\\sum_{j=1}^{d}a_j^2-\\frac{1}{d^2}S^2,\\qquad\nX_j=a_j+\\frac{1}{d}S.",
+      "id": "common-expressions",
+      "lean_fragment": "let S := ∑ j, a j\n    let T := (∑ j, a j ^ 2) - (1 / (d : ℂ) ^ 2) • S ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=1}^{d-1}(b_k b_k^*)^2\n&\\le \\frac{d-6}{d}\\sum_{j=1}^d(a_j a_j^*)^2\n+\\frac{1}{d^2}\\left(\\sum_{j=1}^d a_j a_j^*\\right)^2\n+\\frac{1}{d^2}TT^*\\\\\n&\\quad+\\frac{2}{d}\\sum_{j=1}^d a_j X_j X_j^* a_j^*\n-\\frac{4}{d^3}\\sum_{j=1}^d a_j S S^* a_j^*,",
+      "id": "first-inequality",
+      "lean_fragment": "((∑ k, (b k * star (b k)) ^ 2) ≤\n      (((d : ℂ) - 6) / d) • (∑ j, (a j * star (a j)) ^ 2) +\n      (1 / (d : ℂ) ^ 2) • (∑ j, a j * star (a j)) ^ 2 +\n      (1 / (d : ℂ) ^ 2) • (T * star T) +\n      (2 / (d : ℂ)) • (∑ j, a j * (a j + (1 / (d : ℂ)) • S) *\n        star (a j + (1 / (d : ℂ)) • S) * star (a j)) -\n      (4 / (d : ℂ) ^ 3) • (∑ j, a j * S * star S * star (a j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=1}^{d-1}(b_k^* b_k)^2\n&\\le \\frac{d-6}{d}\\sum_{j=1}^d(a_j^* a_j)^2\n+\\frac{1}{d^2}\\left(\\sum_{j=1}^d a_j^* a_j\\right)^2\n+\\frac{1}{d^2}T^*T\\\\\n&\\quad+\\frac{2}{d}\\sum_{j=1}^d a_j^* X_j^* X_j a_j\n-\\frac{4}{d^3}\\sum_{j=1}^d a_j^* S^* S a_j.",
+      "id": "second-inequality",
+      "lean_fragment": "((∑ k, (star (b k) * b k) ^ 2) ≤\n      (((d : ℂ) - 6) / d) • (∑ j, (star (a j) * a j) ^ 2) +\n      (1 / (d : ℂ) ^ 2) • (∑ j, star (a j) * a j) ^ 2 +\n      (1 / (d : ℂ) ^ 2) • (star T * T) +\n      (2 / (d : ℂ)) • (∑ j, star (a j) * star (a j + (1 / (d : ℂ)) • S) *\n        (a j + (1 / (d : ℂ)) • S) * a j) -\n      (4 / (d : ℂ) ^ 3) • (∑ j, star (a j) * star S * S * a j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-907a684befa21ae33268aa6d6b82c4d701702b43",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 2.4 contains two bounds with different adjoint orders. This formalization reads the two printed upper bounds n as the degree d, takes d ≥ 2, and states their conjunction for unital complex C*-algebras in Lean Type equipped with the C*-order.",
+      "credit": "K. Mahesh Krishna posed Conjecture 2.4 in arXiv:2206.06653v1 (2022), §2, pp. 3–4. Its scalar source is credited to Olga Kushel and Mikhail Tyaglov in Krishna's Theorem 1.3 and reference [6]. The separately credited TrureTuring declaration CStarKushelTyaglov.result gives a cubic complex-matrix counterexample.",
+      "motivation": "Krishna uses the omission-of-one-factor derivative to ask whether ordered derivative factorizations obey fourth-moment inequalities in the positive order of a C*-algebra.",
+      "statement": "Under the $n=d$ reading of Krishna's Conjecture 2.4, do both inequalities hold for every algebra and every tuple satisfying the factorization hypothesis? Use the following notation.\n\n$$\nS=\\sum_{j=1}^{d}a_j,\\qquad\nT=\\sum_{j=1}^{d}a_j^2-\\frac{1}{d^2}S^2,\\qquad\nX_j=a_j+\\frac{1}{d}S.\n$$\n\nThe two inequalities are in the C*-order of $A$.\n\n$$\n\\begin{aligned}\n\\sum_{k=1}^{d-1}(b_k b_k^*)^2\n&\\le \\frac{d-6}{d}\\sum_{j=1}^d(a_j a_j^*)^2\n+\\frac{1}{d^2}\\left(\\sum_{j=1}^d a_j a_j^*\\right)^2\n+\\frac{1}{d^2}TT^*\\\\\n&\\quad+\\frac{2}{d}\\sum_{j=1}^d a_j X_j X_j^* a_j^*\n-\\frac{4}{d^3}\\sum_{j=1}^d a_j S S^* a_j^*,\n\\\\[6pt]\n\\sum_{k=1}^{d-1}(b_k^* b_k)^2\n&\\le \\frac{d-6}{d}\\sum_{j=1}^d(a_j^* a_j)^2\n+\\frac{1}{d^2}\\left(\\sum_{j=1}^d a_j^* a_j\\right)^2\n+\\frac{1}{d^2}T^*T\\\\\n&\\quad+\\frac{2}{d}\\sum_{j=1}^d a_j^* X_j^* X_j a_j\n-\\frac{4}{d^3}\\sum_{j=1}^d a_j^* S^* S a_j.\n\\end{aligned}\n$$",
+      "title": "C*-algebraic Kushel–Tyaglov Conjecture (Krishna, Conjecture 2.4, n = d)"
+    },
+    "zh": {
+      "contribution": "猜想 2.4 有两条伴随次序不同的不等式。题面将两处印刷上界 n 读作次数 d，取 d ≥ 2，在带 C* 序且载体为 Lean Type 的含幺复 C* 代数中保留两式的合取。",
+      "credit": "K. Mahesh Krishna 在 2022 年的 arXiv:2206.06653v1 第 2 节第 3–4 页提出猜想 2.4。其定理 1.3 及参考文献 [6] 将标量背景归功于 Olga Kushel 和 Mikhail Tyaglov。TrureTuring 的固定声明 CStarKushelTyaglov.result 给出复矩阵上的三次反例。",
+      "motivation": "Krishna 用逐项省去一个因子的有序导数，考察导数的有序分解是否蕴含 C* 序下的四次量估计。",
+      "statement": "对 Krishna 的猜想 2.4 取 $n=d$。对满足分解假设的每个代数及每组元素，下列两条不等式是否都成立？记\n\n$$\nS=\\sum_{j=1}^{d}a_j,\\qquad\nT=\\sum_{j=1}^{d}a_j^2-\\frac{1}{d^2}S^2,\\qquad\nX_j=a_j+\\frac{1}{d}S.\n$$\n\n两式均采用 $A$ 的 C* 序。\n\n$$\n\\begin{aligned}\n\\sum_{k=1}^{d-1}(b_k b_k^*)^2\n&\\le \\frac{d-6}{d}\\sum_{j=1}^d(a_j a_j^*)^2\n+\\frac{1}{d^2}\\left(\\sum_{j=1}^d a_j a_j^*\\right)^2\n+\\frac{1}{d^2}TT^*\\\\\n&\\quad+\\frac{2}{d}\\sum_{j=1}^d a_j X_j X_j^* a_j^*\n-\\frac{4}{d^3}\\sum_{j=1}^d a_j S S^* a_j^*,\n\\\\[6pt]\n\\sum_{k=1}^{d-1}(b_k^* b_k)^2\n&\\le \\frac{d-6}{d}\\sum_{j=1}^d(a_j^* a_j)^2\n+\\frac{1}{d^2}\\left(\\sum_{j=1}^d a_j^* a_j\\right)^2\n+\\frac{1}{d^2}T^*T\\\\\n&\\quad+\\frac{2}{d}\\sum_{j=1}^d a_j^* X_j^* X_j a_j\n-\\frac{4}{d^3}\\sum_{j=1}^d a_j^* S^* S a_j.\n\\end{aligned}\n$$",
+      "title": "C* 代数版 Kushel–Tyaglov 猜想（Krishna 猜想 2.4，n = d）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-101717-2488-CStarKushelTyaglov",
+  "review_scope": {
+    "boundary_cases": "At d=2 the derivative summands and the factored derivative have one factor, the first admitted degree. The counterexample has d=3. Both printed occurrences of n as a summation bound are explicitly read as d.",
+    "correspondence": {
+      "conclusion": "The two fourth-order inequalities appear in a conjunction with the displayed stars, multiplication orders, coefficients (d−6)/d, 1/d², 1/d², 2/d, −4/d³, and their respective d−1 and d summation bounds.",
+      "correspondence": "The original and both translations follow the printed formulas term by term with the documented n=d reading. All a-indexed sums are over Fin d and both b-indexed sums are over Fin (d−1). The Lean statement does not introduce a centering or commutativity hypothesis.",
+      "definitions": "Fin indexes the two ordered tuples. List.ofFn and eraseIdx retain the original order of each term in the derivative. Lean uses complex scalar multiplication for the exact rational coefficients and star for the involution. S and T abbreviate the printed expressions, and X_j is expanded.",
+      "hypotheses": "Each admissible degree is at least two. Both tuples lie in the same unital complex C*-algebra equipped with the C*-order, and the ordered derivative identity is required at every element of that algebra.",
+      "reviewer": "site-review-atvtbM1S6L9AIkb6_POKq51ocZp-f8LKHaeycTCLfK4",
+      "scope": "The title and source notes declare n=d. The assumptions explicitly use unital complex C*-algebras in Lean Type with partial order and StarOrderedRing. A cubic on M₂(ℂ) belongs to this domain and a failure there refutes the source's universal assertion on this reading.",
+      "source_statement": "K. Mahesh Krishna, C*-algebraic Schoenberg Conjecture, arXiv:2206.06653v1, https://arxiv.org/html/2206.06653v1#S2.Thmtheorem4, Conjecture 2.4, pp. 3–4. The ordered derivative is defined at the start of §2, p. 2."
+    },
+    "dependencies": "The source definition and Conjecture 2.4 are in the one pinned arXiv version. The frozen Lean target imports Mathlib.Analysis.Matrix.Order. The separate refutation uses the pinned TrureTuring declaration at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Unital complex C*-algebras with their C*-order carried by Lean Type, natural degrees d ≥ 2, and ordered tuples of lengths d and d−1.",
+    "nonvacuity": "The zero tuples satisfy the factorization on the entire algebra. More substantively, the fixed upstream cubic in M₂(ℂ) satisfies this hypothesis for every matrix z and violates the first inequality.",
+    "preparer": "site-publication-907a684befa21ae33268aa6d6b82c4d701702b43",
+    "reviewer": "site-review-atvtbM1S6L9AIkb6_POKq51ocZp-f8LKHaeycTCLfK4",
+    "source_sha256": "67d46ec0d8b31fe146fabe388e8048b1c2e48f7979b13e2a573656a775812a58",
+    "target_digest": "f4b08d77fad3b8b8e3d92245b93fde15ea8d320cea93884bbf145e49bffba821"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "arXiv:2206.06653v1, §2, Conjecture 2.4, printed pp. 3–4. The ordered derivative is defined at the start of §2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Krishna proposed the C*-algebraic conjecture, drawing on the scalar inequality he attributes to Olga Kushel and Mikhail Tyaglov in Theorem 1.3 and reference [6]. The fixed TrureTuring result refutes the n = d formulation by violating the first inequality at d = 3 over 2 × 2 complex matrices.",
+    "revision": "907a684befa21ae33268aa6d6b82c4d701702b43",
+    "sha256": "67d46ec0d8b31fe146fabe388e8048b1c2e48f7979b13e2a573656a775812a58"
+  },
+  "source_digest": "67d46ec0d8b31fe146fabe388e8048b1c2e48f7979b13e2a573656a775812a58",
+  "sources": {
+    "README.md": {
+      "sha256": "67d46ec0d8b31fe146fabe388e8048b1c2e48f7979b13e2a573656a775812a58"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\n\nopen scoped BigOperators\n\n/-- The ordered derivative sums the products obtained by omitting one factor. -/\ndef KushelTyaglov.orderedDeriv {A : Type} [Ring A] {d : ℕ}\n    (a : Fin d → A) (z : A) : A :=\n  ∑ j : Fin d, ((List.ofFn fun i => z - a i).eraseIdx j).prod\n\n/-- Krishna's Conjecture 2.4 with the two printed summation bounds n read as d. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (d : ℕ),\n    2 ≤ d → ∀ (a : Fin d → A) (b : Fin (d - 1) → A),\n    (∀ z : A, KushelTyaglov.orderedDeriv a z = d • (List.ofFn fun k => z - b k).prod) →\n    let S := ∑ j, a j\n    let T := (∑ j, a j ^ 2) - (1 / (d : ℂ) ^ 2) • S ^ 2\n    ((∑ k, (b k * star (b k)) ^ 2) ≤\n      (((d : ℂ) - 6) / d) • (∑ j, (a j * star (a j)) ^ 2) +\n      (1 / (d : ℂ) ^ 2) • (∑ j, a j * star (a j)) ^ 2 +\n      (1 / (d : ℂ) ^ 2) • (T * star T) +\n      (2 / (d : ℂ)) • (∑ j, a j * (a j + (1 / (d : ℂ)) • S) *\n        star (a j + (1 / (d : ℂ)) • S) * star (a j)) -\n      (4 / (d : ℂ) ^ 3) • (∑ j, a j * S * star S * star (a j))) ∧\n    ((∑ k, (star (b k) * b k) ^ 2) ≤\n      (((d : ℂ) - 6) / d) • (∑ j, (star (a j) * a j) ^ 2) +\n      (1 / (d : ℂ) ^ 2) • (∑ j, star (a j) * a j) ^ 2 +\n      (1 / (d : ℂ) ^ 2) • (star T * T) +\n      (2 / (d : ℂ)) • (∑ j, star (a j) * star (a j + (1 / (d : ℂ)) • S) *\n        (a j + (1 / (d : ℂ)) • S) * a j) -\n      (4 / (d : ℂ) ^ 3) • (∑ j, star (a j) * star S * S * a j))\n",
+    "state": "preparing",
+    "target_digest": "f4b08d77fad3b8b8e3d92245b93fde15ea8d320cea93884bbf145e49bffba821"
+  },
+  "target_id": "proposition"
+}
