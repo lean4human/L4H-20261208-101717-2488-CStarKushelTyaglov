@@ -24,6 +24,30 @@
           "value": "该猜想考察导数的有序分解能否在 C* 序下同时给出两种伴随次序的四次量估计。"
         }
       },
+      "review": {
+        "boundary_cases": "At d=2 the derivative summands and the factored derivative have one factor, the first admitted degree. The counterexample has d=3. Both printed occurrences of n as a summation bound are explicitly read as d.",
+        "correspondence": {
+          "conclusion": "The two fourth-order inequalities appear in a conjunction with the displayed stars, multiplication orders, coefficients (d−6)/d, 1/d², 1/d², 2/d, −4/d³, and their respective d−1 and d summation bounds.",
+          "correspondence": "The original and both translations follow the printed formulas term by term with the documented n=d reading. All a-indexed sums are over Fin d and both b-indexed sums are over Fin (d−1). The Lean statement does not introduce a centering or commutativity hypothesis.",
+          "definitions": "Fin indexes the two ordered tuples. List.ofFn and eraseIdx retain the original order of each term in the derivative. Lean uses complex scalar multiplication for the exact rational coefficients and star for the involution. S and T abbreviate the printed expressions, and X_j is expanded.",
+          "hypotheses": "Each admissible degree is at least two. Both tuples lie in the same unital complex C*-algebra equipped with the C*-order, and the ordered derivative identity is required at every element of that algebra.",
+          "reviewer": "site-review-atvtbM1S6L9AIkb6_POKq51ocZp-f8LKHaeycTCLfK4",
+          "scope": "The title and source notes declare n=d. The assumptions explicitly use unital complex C*-algebras in Lean Type with partial order and StarOrderedRing. A cubic on M₂(ℂ) belongs to this domain and a failure there refutes the source's universal assertion on this reading.",
+          "source_statement": "K. Mahesh Krishna, C*-algebraic Schoenberg Conjecture, arXiv:2206.06653v1, https://arxiv.org/html/2206.06653v1#S2.Thmtheorem4, Conjecture 2.4, pp. 3–4. The ordered derivative is defined at the start of §2, p. 2."
+        },
+        "dependencies": "The source definition and Conjecture 2.4 are in the one pinned arXiv version. The frozen Lean target imports Mathlib.Analysis.Matrix.Order. The separate refutation uses the pinned TrureTuring declaration at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Unital complex C*-algebras with their C*-order carried by Lean Type, natural degrees d ≥ 2, and ordered tuples of lengths d and d−1.",
+        "evidence": {
+          "audit_sha256": "e0d7bd798ffe9d8fb31e132bf8d3740966a0bfc7dd16464c50ff13e5074af857",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c71b341adfe36b12c07e8d6dd6f162a2436b8d42bd51f581f09a3a072c1318d3"
+        },
+        "nonvacuity": "The zero tuples satisfy the factorization on the entire algebra. More substantively, the fixed upstream cubic in M₂(ℂ) satisfies this hypothesis for every matrix z and violates the first inequality.",
+        "preparer": "site-publication-907a684befa21ae33268aa6d6b82c4d701702b43",
+        "reviewer": "site-review-atvtbM1S6L9AIkb6_POKq51ocZp-f8LKHaeycTCLfK4",
+        "source_sha256": "67d46ec0d8b31fe146fabe388e8048b1c2e48f7979b13e2a573656a775812a58",
+        "target_digest": "f4b08d77fad3b8b8e3d92245b93fde15ea8d320cea93884bbf145e49bffba821"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "907a684befa21ae33268aa6d6b82c4d701702b43",
         "sha256": "67d46ec0d8b31fe146fabe388e8048b1c2e48f7979b13e2a573656a775812a58"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f4b08d77fad3b8b8e3d92245b93fde15ea8d320cea93884bbf145e49bffba821"
     }
   }
